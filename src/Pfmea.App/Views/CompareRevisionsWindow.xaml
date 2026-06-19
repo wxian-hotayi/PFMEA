@@ -1,0 +1,140 @@
+<Window x:Class="Pfmea.App.Views.CompareRevisionsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Pfmea.App.ViewModels"
+        xmlns:sections="clr-namespace:Pfmea.App.Views.Sections"
+        d:DataContext="{d:DesignInstance Type=vm:CompareRevisionsViewModel}"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Revision Comparison"
+        Width="1480" Height="820"
+        MinWidth="1000" MinHeight="560"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Bg}"
+        FontFamily="{StaticResource Font.Sans}"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0"
+                Background="{DynamicResource Panel}"
+                BorderBrush="{DynamicResource Line}"
+                BorderThickness="0,0,0,1"
+                Padding="24,18,24,18">
+            <StackPanel>
+                <TextBlock Style="{StaticResource T.SectionLabel}" Margin="0,0,0,4" Text="REVISION COMPARISON"/>
+                <TextBlock Style="{StaticResource T.Display}" Text="{Binding Heading}"/>
+                <TextBlock Style="{StaticResource T.Helper}" Margin="0,6,0,0"
+                           Text="Pick a tab to compare that sheet for both revisions. Each side scrolls independently."/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="1"
+                Margin="24,16,24,16"
+                Background="{DynamicResource Panel}"
+                BorderBrush="{DynamicResource Line}"
+                BorderThickness="1"
+                CornerRadius="10">
+            <TabControl Background="Transparent" BorderThickness="0" Padding="0">
+                <TabItem Style="{StaticResource Tab.Editor}" Header="Cover">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="1"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource T.SectionLabel}"
+                                   Margin="20,12,0,0" Text="{Binding Left.ModelName}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Style="{StaticResource T.SectionLabel}"
+                                   Margin="20,12,0,0" Text="{Binding Right.ModelName}"/>
+                        <sections:CoverTabView Grid.Row="1" Grid.Column="0" DataContext="{Binding Left.CoverTab}"/>
+                        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource Line}"/>
+                        <sections:CoverTabView Grid.Row="1" Grid.Column="2" DataContext="{Binding Right.CoverTab}"/>
+                    </Grid>
+                </TabItem>
+                <TabItem Style="{StaticResource Tab.Editor}" Header="PFMEA (SMT)">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="1"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource T.SectionLabel}"
+                                   Margin="20,12,0,0" Text="{Binding Left.ModelName}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Style="{StaticResource T.SectionLabel}"
+                                   Margin="20,12,0,0" Text="{Binding Right.ModelName}"/>
+                        <sections:ModelSheetView x:Name="SmtLeft" Grid.Row="1" Grid.Column="0"/>
+                        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource Line}"/>
+                        <sections:ModelSheetView x:Name="SmtRight" Grid.Row="1" Grid.Column="2"/>
+                    </Grid>
+                </TabItem>
+                <TabItem Style="{StaticResource Tab.Editor}" Header="PFMEA (BE)">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="1"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource T.SectionLabel}"
+                                   Margin="20,12,0,0" Text="{Binding Left.ModelName}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Style="{StaticResource T.SectionLabel}"
+                                   Margin="20,12,0,0" Text="{Binding Right.ModelName}"/>
+                        <sections:ModelSheetView x:Name="BeLeft" Grid.Row="1" Grid.Column="0"/>
+                        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource Line}"/>
+                        <sections:ModelSheetView x:Name="BeRight" Grid.Row="1" Grid.Column="2"/>
+                    </Grid>
+                </TabItem>
+                <TabItem Style="{StaticResource Tab.Editor}" Header="PFMEA (Shipping)">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="1"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource T.SectionLabel}"
+                                   Margin="20,12,0,0" Text="{Binding Left.ModelName}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Style="{StaticResource T.SectionLabel}"
+                                   Margin="20,12,0,0" Text="{Binding Right.ModelName}"/>
+                        <sections:ModelSheetView x:Name="ShippingLeft" Grid.Row="1" Grid.Column="0"/>
+                        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource Line}"/>
+                        <sections:ModelSheetView x:Name="ShippingRight" Grid.Row="1" Grid.Column="2"/>
+                    </Grid>
+                </TabItem>
+            </TabControl>
+        </Border>
+
+        <Border Grid.Row="2"
+                Background="{DynamicResource Panel}"
+                BorderBrush="{DynamicResource Line}"
+                BorderThickness="0,1,0,0"
+                Padding="24,12,24,12">
+            <Button Style="{StaticResource Btn.Default}" Content="Close"
+                    HorizontalAlignment="Right" IsCancel="True" Click="OnCloseClick"/>
+        </Border>
+    </Grid>
+</Window>

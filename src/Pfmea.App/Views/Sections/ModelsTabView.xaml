@@ -1,0 +1,118 @@
+<UserControl x:Class="Pfmea.App.Views.Sections.ModelsTabView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Pfmea.App.ViewModels"
+             xmlns:conv="clr-namespace:Pfmea.App.Converters"
+             d:DataContext="{d:DesignInstance Type=vm:ModelsTabViewModel}"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+    <UserControl.Resources>
+        <conv:SyncStateToBrushConverter x:Key="StateBrush"/>
+        <conv:SyncStatePillTextConverter x:Key="StatePillText"/>
+    </UserControl.Resources>
+    <Grid Margin="20,16,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DataGrid Grid.Row="0"
+                  Style="{StaticResource Grid.Editor}"
+                  ColumnHeaderStyle="{StaticResource GridHeader.Editor}"
+                  CellStyle="{StaticResource GridCell.Editor}"
+                  ItemsSource="{Binding Models}"
+                  SelectedItem="{Binding SelectedModel}"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Model Name"
+                                    Width="*"
+                                    Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Date Created"
+                                    Width="180"
+                                    Binding="{Binding CreatedAt, StringFormat='yyyy-MM-dd HH:mm'}"
+                                    ElementStyle="{StaticResource T.Mono}"/>
+                <DataGridTextColumn Header="Date Modified"
+                                    Width="180"
+                                    Binding="{Binding LastModifiedAt, StringFormat='yyyy-MM-dd HH:mm'}"
+                                    ElementStyle="{StaticResource T.Mono}"/>
+                <DataGridTextColumn Header="Total Rows"
+                                    Width="110"
+                                    Binding="{Binding TotalRows}"
+                                    ElementStyle="{StaticResource T.Mono}"/>
+                <DataGridTemplateColumn Header="Sync Status" Width="190">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <!-- Clickable status: opens the per-model reconcile (drifted), repair prompt
+                                 (invalid) or in-sync confirmation. Borderless so it reads as a status pill. -->
+                            <Button Command="{Binding DataContext.CheckSyncCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                    CommandParameter="{Binding}"
+                                    ToolTip="{Binding ValidationSummary}"
+                                    Cursor="Hand"
+                                    HorizontalAlignment="Left"
+                                    HorizontalContentAlignment="Left"
+                                    Padding="0" BorderThickness="0" Background="Transparent">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <ContentPresenter VerticalAlignment="Center"/>
+                                    </ControlTemplate>
+                                </Button.Template>
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Ellipse Width="8" Height="8"
+                                             VerticalAlignment="Center"
+                                             Fill="{Binding SyncStatus, Converter={StaticResource StateBrush}, ConverterParameter=dot}"/>
+                                    <TextBlock VerticalAlignment="Center"
+                                               Margin="8,0,0,0"
+                                               TextDecorations="Underline"
+                                               Foreground="{Binding SyncStatus, Converter={StaticResource StateBrush}, ConverterParameter=ink}">
+                                        <TextBlock.Text>
+                                            <MultiBinding Converter="{StaticResource StatePillText}">
+                                                <Binding Path="SyncStatus"/>
+                                                <Binding Path="StatusCount"/>
+                                            </MultiBinding>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </StackPanel>
+                            </Button>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Grid Grid.Row="2">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Left">
+                <Button Style="{StaticResource Btn.Add}"
+                        Content="Add Model"
+                        Command="{Binding AddModelCommand}"
+                        Margin="0,0,8,0"/>
+                <Button Style="{StaticResource Btn.Delete}"
+                        Content="Delete Model"
+                        Command="{Binding DeleteModelCommand}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <!-- History (in front): icon-only, black border (matches the Masterlist screen). -->
+                <Button Style="{StaticResource Btn.IconOutline}"
+                        Command="{Binding HistoryCommand}"
+                        ToolTip="Revision History"
+                        Margin="0,0,8,0">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE81C;"/>
+                </Button>
+                <!-- Model View opens the whole model read-only (all process items + rows per tab). -->
+                <Button Style="{StaticResource Btn.Ghost}"
+                        Content="Model View"
+                        Command="{Binding ViewCommand}"
+                        Margin="0,0,8,0"/>
+                <Button Style="{StaticResource Btn.Ghost}"
+                        Content="Edit"
+                        Command="{Binding EditCommand}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

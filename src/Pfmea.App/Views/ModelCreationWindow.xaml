@@ -1,0 +1,90 @@
+<Window x:Class="Pfmea.App.Views.ModelCreationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Pfmea.App.ViewModels"
+        xmlns:sections="clr-namespace:Pfmea.App.Views.Sections"
+        d:DataContext="{d:DesignInstance Type=vm:ModelCreationViewModel}"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="{Binding WindowTitle}"
+        Width="1320" Height="800"
+        MinWidth="980" MinHeight="600"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Bg}"
+        FontFamily="{StaticResource Font.Sans}"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource Panel}"
+                BorderBrush="{DynamicResource Line}"
+                BorderThickness="0,0,0,1"
+                Padding="24,18,24,18">
+            <StackPanel>
+                <TextBlock Style="{StaticResource T.SectionLabel}"
+                           Margin="0,0,0,4"
+                           Text="MODEL"/>
+                <TextBlock Style="{StaticResource T.Display}"
+                           Text="{Binding ModelName}"/>
+                <TextBlock Style="{StaticResource T.Helper}"
+                           Margin="0,6,0,0"
+                           Text="Fill in the cover page and add process items from the Masterlist. Nothing is saved until you click Save As Model."/>
+            </StackPanel>
+        </Border>
+
+        <!-- Tabs -->
+        <Border Grid.Row="1"
+                Margin="24,16,24,16"
+                Background="{DynamicResource Panel}"
+                BorderBrush="{DynamicResource Line}"
+                BorderThickness="1"
+                CornerRadius="10">
+            <TabControl Background="Transparent"
+                        BorderThickness="0"
+                        Padding="0">
+                <TabItem Style="{StaticResource Tab.Editor}" Header="Cover">
+                    <sections:CoverTabView DataContext="{Binding CoverTab}"/>
+                </TabItem>
+                <TabItem Style="{StaticResource Tab.Editor}" Header="PFMEA (SMT)">
+                    <sections:ModelSheetTabView DataContext="{Binding SmtTab}"/>
+                </TabItem>
+                <TabItem Style="{StaticResource Tab.Editor}" Header="PFMEA (BE)">
+                    <sections:ModelSheetTabView DataContext="{Binding BeTab}"/>
+                </TabItem>
+                <TabItem Style="{StaticResource Tab.Editor}" Header="PFMEA (Shipping)">
+                    <sections:ModelSheetTabView DataContext="{Binding ShippingTab}"/>
+                </TabItem>
+            </TabControl>
+        </Border>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource Panel}"
+                BorderBrush="{DynamicResource Line}"
+                BorderThickness="0,1,0,0"
+                Padding="24,12,24,12">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <Button Style="{StaticResource Btn.Default}"
+                        Content="Cancel"
+                        IsCancel="True"
+                        Click="OnCancelClick"
+                        Margin="0,0,8,0"/>
+                <Button Style="{StaticResource Btn.Add}"
+                        Content="{Binding SaveButtonText}"
+                        Click="OnSaveAsModelClick"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,110 @@
+<UserControl x:Class="Pfmea.App.Views.Sections.PfmeaSheetTabView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Pfmea.App.ViewModels"
+             d:DataContext="{d:DesignInstance Type=vm:PfmeaTabViewModel}"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">
+    <Grid Margin="20,16,20,16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Search -->
+        <TextBox Grid.Row="0"
+                 Style="{StaticResource TextBox.Default}"
+                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                 ToolTip="Search by code or name"/>
+
+        <!-- Grid -->
+        <DataGrid Grid.Row="2"
+                  Style="{StaticResource Grid.Editor}"
+                  ColumnHeaderStyle="{StaticResource GridHeader.Editor}"
+                  CellStyle="{StaticResource GridCell.Editor}"
+                  ItemsSource="{Binding ItemsView}"
+                  SelectedItem="{Binding SelectedItem}"
+                  SelectionMode="Single"
+                  SelectionUnit="FullRow"
+                  IsReadOnly="True">
+            <DataGrid.Columns>
+                <!-- One row per process item Code. In a per-customer view the Tag column shows the selected
+                     customer; in the merged "All customers" view it lists every customer sharing this Code
+                     (each with its Remark in parentheses when present). -->
+                <DataGridTextColumn Header="Code"
+                                    Width="80"
+                                    Binding="{Binding Code}"
+                                    ElementStyle="{StaticResource T.Mono}"/>
+                <DataGridTextColumn Header="Process Item"
+                                    Width="2*"
+                                    Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Tag"
+                                    Width="3*"
+                                    Binding="{Binding Tag}"
+                                    ElementStyle="{StaticResource T.Mono}"/>
+                <DataGridTextColumn Header="Rows"
+                                    Width="80"
+                                    Binding="{Binding RowCount}"
+                                    ElementStyle="{StaticResource T.Mono}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Buttons -->
+        <Grid Grid.Row="4">
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Left">
+                <Button Style="{StaticResource Btn.Add}"
+                        Content="Add Process Item"
+                        Command="{Binding AddProcessItemCommand}"
+                        Margin="0,0,8,0"/>
+                <Button Style="{StaticResource Btn.Delete}"
+                        Content="Delete Process Item"
+                        Command="{Binding DeleteProcessItemCommand}"/>
+                <Button Style="{StaticResource Btn.Ghost}"
+                        Content="&#x25B2;"
+                        FontSize="14"
+                        Width="40"
+                        Padding="0"
+                        ToolTip="Move the selected process item up (saves immediately; clear the search first)"
+                        Command="{Binding MoveUpCommand}"
+                        Margin="16,0,0,0"/>
+                <Button Style="{StaticResource Btn.Ghost}"
+                        Content="&#x25BC;"
+                        FontSize="14"
+                        Width="40"
+                        Padding="0"
+                        ToolTip="Move the selected process item down (saves immediately; clear the search first)"
+                        Command="{Binding MoveDownCommand}"
+                        Margin="4,0,0,0"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right">
+                <!-- Masterlist-global: Revision History (icon) + Masterlist View. Commands live on the
+                     host MainViewModel (reached via the Window ancestor); the View/Details to the right
+                     act on the selected process item. -->
+                <Button Style="{StaticResource Btn.IconOutline}"
+                        Command="{Binding DataContext.OpenMasterlistHistoryCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                        ToolTip="Revision History"
+                        Margin="0,0,8,0">
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE81C;"/>
+                </Button>
+                <Button Style="{StaticResource Btn.Ghost}"
+                        Content="Masterlist View"
+                        Command="{Binding DataContext.OpenMasterlistViewCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                        Margin="0,0,16,0"/>
+                <Button Style="{StaticResource Btn.Ghost}"
+                        Content="View"
+                        Command="{Binding ViewCommand}"
+                        Margin="0,0,8,0"/>
+                <Button Style="{StaticResource Btn.Ghost}"
+                        Content="Details"
+                        Command="{Binding DetailsCommand}"/>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,59 @@
+<Window x:Class="Pfmea.App.Views.Dialogs.AddCoverRowDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Pfmea.App.ViewModels"
+        d:DataContext="{d:DesignInstance Type=vm:AddCoverRowDialogViewModel}"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Title="Add Cover Row"
+        Width="440" Height="230"
+        MinWidth="380" MinHeight="200"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="{DynamicResource Bg}"
+        FontFamily="{StaticResource Font.Sans}"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="20"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Style="{StaticResource T.Display}"
+                   Text="Add Cover Row"/>
+
+        <TextBlock Grid.Row="2"
+                   Style="{StaticResource T.SectionLabel}"
+                   Text="NEW ROW TITLE"/>
+
+        <TextBox Grid.Row="4"
+                 x:Name="TitleInput"
+                 Style="{StaticResource TextBox.Default}"
+                 Text="{Binding NewTitle, UpdateSourceTrigger=PropertyChanged}"/>
+
+        <StackPanel Grid.Row="6"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Style="{StaticResource Btn.Default}"
+                    Content="Cancel"
+                    Command="{Binding CancelCommand}"
+                    IsCancel="True"
+                    Margin="0,0,8,0"/>
+            <Button Style="{StaticResource Btn.Add}"
+                    Content="Add"
+                    Command="{Binding ConfirmCommand}"
+                    IsDefault="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

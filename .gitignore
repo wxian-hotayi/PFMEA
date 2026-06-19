@@ -1,0 +1,38 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+
+# Generated graph (regenerate with `graphify .`)
+graphify-out/
+
+# Generated knowledge artifacts
+.understand-anything/
+.superpowers/
+
+# Scratch tooling + generated output (local only)
+_scratch/
+
+# Customer / PPAP data — NEVER commit (masterlists, JSON store, revisions, audit log)
+PPAP/
+PPAP_backup*/
+
+# Internal session handoff notes (may reference customers / process internals)
+memory/
+
+# Excel temp lock files
+~$*.xlsx
+~$*.xls
+
+# Cross-user edit-lock sentinels (transient)
+*.lock
+*.editlock
+
+# IDE / OS
+.vs/
+.idea/
+*.suo
+Thumbs.db
+.DS_Store

@@ -1,0 +1,176 @@
+<Window x:Class="Pfmea.App.Views.Dialogs.ProcessItemDetailsDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Edit Process Item"
+        Width="1320" Height="780"
+        MinWidth="900" MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Bg}"
+        FontFamily="{StaticResource Font.Sans}"
+        FontSize="13"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{DynamicResource Panel}"
+                BorderBrush="{DynamicResource Line}"
+                BorderThickness="0,0,0,1"
+                Padding="24,18,24,18">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="HeaderTabLabel"
+                               Style="{StaticResource T.SectionLabel}"
+                               Margin="0,0,0,4"/>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="HeaderCode"
+                                   Style="{StaticResource T.Mono}"
+                                   FontSize="20"
+                                   Foreground="{DynamicResource AccentInk}"
+                                   VerticalAlignment="Center"
+                                   Margin="0,0,12,0"/>
+                        <TextBlock x:Name="HeaderName"
+                                   Style="{StaticResource T.Display}"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                    <TextBlock x:Name="HeaderMeta"
+                               Style="{StaticResource T.Helper}"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <!-- Customer filter: same segmented control as the Masterlist View. Shown only when
+                     this item spans 2+ customers (e.g. the All-customers combined view). -->
+                <ListBox x:Name="CustomerFilter"
+                         Grid.Column="1"
+                         VerticalAlignment="Top"
+                         HorizontalAlignment="Right"
+                         Style="{StaticResource Seg.List}"
+                         Visibility="Collapsed"
+                         SelectionChanged="OnCustomerFilterChanged"/>
+            </Grid>
+        </Border>
+
+        <!-- Editable grid -->
+        <DataGrid x:Name="EditGrid"
+                  Grid.Row="1"
+                  Margin="16"
+                  Style="{StaticResource Grid.Editor}"
+                  ColumnHeaderStyle="{StaticResource GridHeader.Editor}"
+                  CellStyle="{StaticResource GridCell.Editor}"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  CanUserAddRows="False"
+                  CanUserDeleteRows="False"
+                  CanUserResizeColumns="True"
+                  CanUserSortColumns="False"
+                  CanUserReorderColumns="False"
+                  HeadersVisibility="Column"
+                  SelectionMode="Single"
+                  SelectionUnit="Cell"
+                  EnableRowVirtualization="False"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto"
+                  MouseDoubleClick="OnGridDoubleClick"
+                  SelectedCellsChanged="OnSelectedCellsChanged"/>
+
+        <!-- Footer -->
+        <Border Grid.Row="2"
+                Background="{DynamicResource Panel}"
+                BorderBrush="{DynamicResource Line}"
+                BorderThickness="0,1,0,0"
+                Padding="24,12,24,12">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Bottom-left: vertical Move Up / Move Down arrow buttons -->
+                <StackPanel Grid.Column="0"
+                            Orientation="Vertical"
+                            VerticalAlignment="Center">
+                    <Button x:Name="MoveUpBtn"
+                            Style="{StaticResource Btn.Ghost}"
+                            Content="&#x25B2;"
+                            FontSize="14"
+                            Width="40"
+                            Padding="0"
+                            IsEnabled="False"
+                            ToolTip="Move selected row up"
+                            Click="OnMoveUpClick"
+                            Margin="0,0,0,4"/>
+                    <Button x:Name="MoveDownBtn"
+                            Style="{StaticResource Btn.Ghost}"
+                            Content="&#x25BC;"
+                            FontSize="14"
+                            Width="40"
+                            Padding="0"
+                            IsEnabled="False"
+                            ToolTip="Move selected row down"
+                            Click="OnMoveDownClick"/>
+                </StackPanel>
+
+                <!-- Bottom-left actions: Add Row / Delete, then the dirty-state hint -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            VerticalAlignment="Center"
+                            HorizontalAlignment="Left"
+                            Margin="16,0,0,0">
+                    <Button x:Name="AddRowBtn"
+                            Style="{StaticResource Btn.Add}"
+                            Content="Add Row"
+                            Click="OnAddRowClick"
+                            Margin="0,0,8,0"/>
+                    <Button x:Name="DeleteBtn"
+                            Style="{StaticResource Btn.Delete}"
+                            Content="Delete"
+                            IsEnabled="False"
+                            Click="OnDeleteClick"
+                            Margin="0,0,8,0"/>
+                    <TextBlock x:Name="DirtyHint"
+                               Style="{StaticResource T.Helper}"
+                               VerticalAlignment="Center"
+                               Margin="8,0,0,0"
+                               Text=""/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button x:Name="EditBtn"
+                            Style="{StaticResource Btn.Ghost}"
+                            Content="Edit"
+                            Click="OnEditClick"
+                            Margin="0,0,8,0"/>
+                    <Button x:Name="ApplyBtn"
+                            Style="{StaticResource Btn.Primary}"
+                            Content="Apply Changes"
+                            IsEnabled="False"
+                            Click="OnApplyClick"
+                            Margin="0,0,16,0"/>
+                    <Button Style="{StaticResource Btn.Default}"
+                            Content="Close"
+                            IsCancel="True"
+                            Click="OnCloseClick"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

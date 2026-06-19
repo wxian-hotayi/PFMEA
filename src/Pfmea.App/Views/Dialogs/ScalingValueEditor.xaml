@@ -1,0 +1,36 @@
+<UserControl x:Class="Pfmea.App.Views.Dialogs.ScalingValueEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             FontFamily="{StaticResource Font.Sans}"
+             FontSize="13">
+    <StackPanel>
+        <StackPanel x:Name="NumberRow" Orientation="Horizontal">
+            <TextBlock Text="Rating (1-10):"
+                       Foreground="{DynamicResource Ink2}"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+            <ComboBox x:Name="NumberBox"
+                      Style="{StaticResource ComboBox.Default}"
+                      Width="90"
+                      HorizontalAlignment="Left"/>
+        </StackPanel>
+
+        <CheckBox x:Name="SpecialRemark"
+                  Content="Special remark (enter text instead of a number)"
+                  Foreground="{DynamicResource Ink}"
+                  Margin="0,14,0,0"
+                  VerticalContentAlignment="Center"
+                  Checked="OnSpecialRemarkToggled"
+                  Unchecked="OnSpecialRemarkToggled"/>
+
+        <TextBox x:Name="RemarkBox"
+                 Style="{StaticResource TextBox.Multiline}"
+                 Margin="0,12,0,0"
+                 MinHeight="120"
+                 Visibility="Collapsed"
+                 VerticalScrollBarVisibility="Auto"/>
+    </StackPanel>
+</UserControl>

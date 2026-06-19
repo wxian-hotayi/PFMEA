@@ -1,0 +1,179 @@
+<Window x:Class="Pfmea.App.Views.Dialogs.SyncReportDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Pfmea.App.ViewModels"
+        d:DataContext="{d:DesignInstance Type=vm:SyncReportDialogViewModel}"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        Title="Sync Report"
+        Width="780" Height="640"
+        MinWidth="640" MinHeight="500"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource Bg}"
+        FontFamily="{StaticResource Font.Sans}"
+        FontSize="13">
+    <Grid Margin="24">
+        <Grid.Resources>
+            <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+        </Grid.Resources>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="8"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="16"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Style="{StaticResource T.Display}"
+                   Text="Sync Report"/>
+
+        <TextBlock Grid.Row="2"
+                   Style="{StaticResource T.Body}"
+                   TextWrapping="Wrap"
+                   Foreground="{DynamicResource Ink2}">
+            <Run Text="{Binding Headline, Mode=OneWay}"/>
+            <Run Text=" — "/>
+            <Run Text="{Binding Customer, Mode=OneWay}"/>
+        </TextBlock>
+
+        <ScrollViewer Grid.Row="4"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl ItemsSource="{Binding Files}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate DataType="{x:Type vm:FileDiffViewModel}">
+                        <Border Background="{DynamicResource Panel}"
+                                BorderBrush="{DynamicResource Line}"
+                                BorderThickness="1"
+                                CornerRadius="10"
+                                Padding="16"
+                                Margin="0,0,0,12">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="8"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="16"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- File header -->
+                                <Grid Grid.Row="0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0"
+                                               Style="{StaticResource T.BodyStrong}"
+                                               Text="{Binding FileName}"/>
+                                    <Border Grid.Column="1"
+                                            Background="{DynamicResource WarnBg}"
+                                            CornerRadius="99"
+                                            Padding="10,2">
+                                        <TextBlock Style="{StaticResource T.Helper}"
+                                                   Foreground="{DynamicResource WarnInk}">
+                                            <Run Text="{Binding Count, Mode=OneWay}"/>
+                                            <Run Text=" mismatch(es)"/>
+                                        </TextBlock>
+                                    </Border>
+                                </Grid>
+
+                                <!-- Mismatch list -->
+                                <Border Grid.Row="2"
+                                        Background="{DynamicResource Panel2}"
+                                        BorderBrush="{DynamicResource Line}"
+                                        BorderThickness="1"
+                                        CornerRadius="6"
+                                        MaxHeight="220">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                        <ItemsControl ItemsSource="{Binding Mismatches}"
+                                                      Padding="12,8">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <Grid Margin="0,2">
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="120"/>
+                                                            <ColumnDefinition Width="160"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                            <ColumnDefinition Width="*"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <TextBlock Grid.Column="0"
+                                                                   Style="{StaticResource T.Mono}"
+                                                                   Foreground="{DynamicResource Ink3}">
+                                                            <Run Text="{Binding Sheet, Mode=OneWay}"/>
+                                                            <Run Text=" #"/>
+                                                            <Run Text="{Binding RowIndex, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Column="1"
+                                                                   Style="{StaticResource T.BodyStrong}"
+                                                                   Text="{Binding FieldName}"/>
+                                                        <TextBlock Grid.Column="2"
+                                                                   Style="{StaticResource T.Body}"
+                                                                   Foreground="{DynamicResource Ink2}"
+                                                                   TextTrimming="CharacterEllipsis">
+                                                            <Run Text="JSON: " Foreground="{DynamicResource Ink3}"/>
+                                                            <Run Text="{Binding JsonValue, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                        <TextBlock Grid.Column="3"
+                                                                   Style="{StaticResource T.Body}"
+                                                                   Foreground="{DynamicResource Ink2}"
+                                                                   TextTrimming="CharacterEllipsis">
+                                                            <Run Text="Excel: " Foreground="{DynamicResource Ink3}"/>
+                                                            <Run Text="{Binding ExcelValue, Mode=OneWay}"/>
+                                                        </TextBlock>
+                                                    </Grid>
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </ScrollViewer>
+                                </Border>
+
+                                <!-- Direction picker -->
+                                <StackPanel Grid.Row="4" Orientation="Horizontal">
+                                    <TextBlock Style="{StaticResource T.SectionLabel}"
+                                               VerticalAlignment="Center"
+                                               Margin="0,0,16,0"
+                                               Text="DIRECTION"/>
+                                    <RadioButton GroupName="{Binding XlsxRelativePath}"
+                                                 IsChecked="{Binding IsUseExcel, Mode=TwoWay}"
+                                                 Visibility="{Binding AllowUseExcel, Converter={StaticResource BoolToVis}}"
+                                                 Content="Use Excel  →  JSON"
+                                                 VerticalContentAlignment="Center"
+                                                 Margin="0,0,16,0"/>
+                                    <RadioButton GroupName="{Binding XlsxRelativePath}"
+                                                 IsChecked="{Binding IsUseJson, Mode=TwoWay}"
+                                                 Content="Use JSON   →  Excel"
+                                                 VerticalContentAlignment="Center"
+                                                 Margin="0,0,16,0"/>
+                                    <RadioButton GroupName="{Binding XlsxRelativePath}"
+                                                 IsChecked="{Binding IsSkip, Mode=TwoWay}"
+                                                 Content="Skip"
+                                                 VerticalContentAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Confirm / Cancel -->
+        <StackPanel Grid.Row="6"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Style="{StaticResource Btn.Default}"
+                    Content="Cancel"
+                    Command="{Binding CancelCommand}"
+                    IsCancel="True"
+                    Margin="0,0,8,0"/>
+            <Button Style="{StaticResource Btn.Primary}"
+                    Content="Confirm"
+                    Command="{Binding ConfirmCommand}"
+                    IsDefault="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
